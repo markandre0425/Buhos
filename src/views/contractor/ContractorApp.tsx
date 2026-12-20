@@ -54,6 +54,13 @@ export function ContractorApp() {
   const [showShare, setShowShare] = useState(false);
   const [latestLinks, setLatestLinks] = useState<{ foreman?: string; owner?: string }>({});
 
+  // Change password dialog
+  const [showPasswordDialog, setShowPasswordDialog] = useState(false);
+  const [currentPassword, setCurrentPassword] = useState('');
+  const [nextPassword, setNextPassword] = useState('');
+  const [confirmNextPassword, setConfirmNextPassword] = useState('');
+  const [savingPassword, setSavingPassword] = useState(false);
+
   const checkSession = useCallback(async () => {
     try {
       const res = await apiFetch('/api/auth/me');
@@ -170,6 +177,33 @@ export function ContractorApp() {
     toast.success(`New ${role} link generated & copied! Old link is now revoked.`);
   }
 
+  async function handleChangePassword(event: React.FormEvent) {
+    event.preventDefault();
+    if (nextPassword !== confirmNextPassword) {
+      toast.error('New passwords do not match.');
+      return;
+    }
+    setSavingPassword(true);
+    try {
+      await apiFetch('/api/auth/change-password', {
+        method: 'POST',
+        body: JSON.stringify({
+          currentPassword,
+          newPassword: nextPassword,
+        }),
+      });
+      toast.success('Password updated!');
+      setShowPasswordDialog(false);
+      setCurrentPassword('');
+      setNextPassword('');
+      setConfirmNextPassword('');
+    } catch (err: any) {
+      toast.error(err?.message || 'Could not update password.');
+    } finally {
+      setSavingPassword(false);
+    }
+  }
+
   async function logout() {
     await apiFetch('/api/auth/logout', { method: 'POST' });
     setUser(null);
@@ -229,7 +263,24 @@ export function ContractorApp() {
                 <Share2 className="h-4 w-4" /> Links & Privacy
               </Button>
             )}
-            <Button size="icon" variant="ghost" className="text-stone-300 hover:text-white hover:bg-stone-800" onClick={logout}>
+            <Button
+              size="icon"
+              variant="ghost"
+              title="Change Password"
+              aria-label="Change Password"
+              className="text-stone-300 hover:text-white hover:bg-stone-800"
+              onClick={() => setShowPasswordDialog(true)}
+            >
+              <KeyRound className="h-4 w-4" />
+            </Button>
+            <Button
+              size="icon"
+              variant="ghost"
+              title="Sign Out"
+              aria-label="Sign Out"
+              className="text-stone-300 hover:text-white hover:bg-stone-800"
+              onClick={logout}
+            >
               <LogOut className="h-4 w-4" />
             </Button>
           </div>
@@ -516,6 +567,45 @@ export function ContractorApp() {
               </div>
             </div>
           </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Change Password Dialog */}
+      <Dialog open={showPasswordDialog} onOpenChange={setShowPasswordDialog}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle className="flex items-center gap-2">
+              <KeyRound className="h-4 w-4" /> Change Password
+            </DialogTitle>
+          </DialogHeader>
+          <form onSubmit={handleChangePassword} className="space-y-3">
+            <Input
+              type="password"
+              placeholder="Current password"
+              value={currentPassword}
+              onChange={(event) => setCurrentPassword(event.target.value)}
+              required
+            />
+            <Input
+              type="password"
+              placeholder="New password (min 8 chars)"
+              value={nextPassword}
+              onChange={(event) => setNextPassword(event.target.value)}
+              required
+              minLength={8}
+            />
+            <Input
+              type="password"
+              placeholder="Confirm new password"
+              value={confirmNextPassword}
+              onChange={(event) => setConfirmNextPassword(event.target.value)}
+              required
+              minLength={8}
+            />
+            <Button type="submit" className="w-full" disabled={savingPassword}>
+              {savingPassword ? 'Updating…' : 'Update Password'}
+            </Button>
+          </form>
         </DialogContent>
       </Dialog>
     </div>

@@ -9,6 +9,8 @@ import {
 } from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { ContractorApp } from '@/views/contractor/ContractorApp';
+import { VerifyEmailView } from '@/views/contractor/VerifyEmailView';
+import { ResetPasswordView } from '@/views/contractor/ResetPasswordView';
 import { ForemanView } from '@/views/foreman/ForemanView';
 import { HomeownerView } from '@/views/homeowner/HomeownerView';
 import { DemoBanner } from '@/demo/DemoBanner';
@@ -39,6 +41,8 @@ export function App() {
       <DemoBanner />
       <Routes>
         <Route path="/" element={<ContractorApp />} />
+        <Route path="/verify-email" element={<VerifyEmailView />} />
+        <Route path="/reset-password" element={<ResetPasswordView />} />
         <Route path="/f/:token" element={<ForemanView />} />
         <Route path="/o/:token" element={<HomeownerView />} />
         <Route path="*" element={<Navigate to="/" replace />} />

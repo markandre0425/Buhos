@@ -4,6 +4,8 @@ export interface Env {
   SESSION_SECRET?: string;
   ALLOW_REGISTRATION?: string;
   INVITE_CODE?: string;
+  RESEND_API_KEY?: string;
+  EMAIL_FROM?: string;
 }
 
 export type Role = 'manager' | 'foreman' | 'owner';
