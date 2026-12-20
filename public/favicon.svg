@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" fill="none">
+  <rect width="64" height="64" rx="14" fill="#14171c"/>
+  <!-- Terracotta outer roofline & structural frame -->
+  <path d="M10 31L32 13L54 31" stroke="#c85a17" stroke-width="4.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M12.5 33.5L32 17.5L51.5 33.5" stroke="#f4f3ef" stroke-width="2.5" stroke-linecap="square" stroke-linejoin="miter"/>
+  <!-- Vertical columns -->
+  <rect x="16" y="29" width="3.5" height="23" fill="#c85a17"/>
+  <rect x="19.5" y="31" width="2" height="21" fill="#f4f3ef"/>
+  <rect x="26.5" y="21" width="3.5" height="31" fill="#c85a17"/>
+  <rect x="30" y="22" width="2" height="30" fill="#f4f3ef"/>
+  <rect x="34" y="21" width="3.5" height="31" fill="#c85a17"/>
+  <rect x="32" y="22" width="2" height="30" fill="#f4f3ef"/>
+  <rect x="44.5" y="29" width="3.5" height="23" fill="#c85a17"/>
+  <rect x="42.5" y="31" width="2" height="21" fill="#f4f3ef"/>
+  <!-- Horizontal beams / floor slabs -->
+  <rect x="16" y="30" width="32" height="3" fill="#c85a17"/>
+  <rect x="14" y="40.5" width="36" height="3" fill="#c85a17"/>
+  <rect x="14" y="38.5" width="36" height="2" fill="#f4f3ef"/>
+</svg>

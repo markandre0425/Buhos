@@ -1,0 +1,27 @@
+# Dependencies
+node_modules/
+
+# Build & TypeScript cache
+dist/
+*.tsbuildinfo
+
+# Local secrets & environment files
+.env
+.env.*
+!.env.example
+.dev.vars
+.dev.vars.*
+
+# Cloudflare Wrangler local state (local D1/R2)
+.wrangler/
+
+# Logs & OS files
+*.log
+npm-debug.log*
+.DS_Store
+
+# 100x local run state
+.100x/
+
+# Local docs (kept from your original list; delete this line if you want specs/guides in git)
+/docs
