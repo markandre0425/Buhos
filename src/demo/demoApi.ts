@@ -31,8 +31,16 @@ export function subscribeDemoChanges(listener: () => void): () => void {
   };
 }
 
+export function isDemoEnabled(): boolean {
+  return (
+    import.meta.env.DEV ||
+    import.meta.env.MODE === 'test' ||
+    import.meta.env.VITE_ENABLE_DEMO === 'true'
+  );
+}
+
 export function getDemoRoleFromUrl(): DemoRole | null {
-  if (typeof window === 'undefined') return null;
+  if (!isDemoEnabled() || typeof window === 'undefined') return null;
   const params = new URLSearchParams(window.location.search);
   const paramRole = params.get('demo');
   if (
@@ -46,7 +54,7 @@ export function getDemoRoleFromUrl(): DemoRole | null {
 }
 
 export function getActiveDemoRole(): DemoRole | null {
-  if (typeof window === 'undefined') return null;
+  if (!isDemoEnabled() || typeof window === 'undefined') return null;
   const urlRole = getDemoRoleFromUrl();
   if (urlRole) {
     sessionStorage.setItem(DEMO_STORAGE_KEY, urlRole);

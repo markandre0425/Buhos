@@ -15,7 +15,7 @@ Open the local URL and click **Try Live Demo (3-Storey Baguio Build)** on the si
 - Foreman: `/?demo=foreman`
 - Homeowner: `/?demo=homeowner`
 
-Demo Mode stores changes in memory for the current session only (refreshing resets the sample data). Real deployments use Cloudflare Pages Functions + D1 + R2 (see `docs/CLOUDFLARE_CLI_SETUP.md`).
+Demo Mode is enabled automatically in local dev (`npm run dev`) and **disabled in production builds** unless you set `VITE_ENABLE_DEMO=true` in Cloudflare Pages environment variables. Demo mutations live in memory for the current session only; real deployments use Cloudflare Pages Functions + D1 + R2 (see `docs/CLOUDFLARE_CLI_SETUP.md`).
 
 ## Verification & Tests
 

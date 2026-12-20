@@ -11,3 +11,5 @@ ts	id	event	commit	hash	note	result
 2026-12-20T10:04:55Z	billing-dp-cap	run	4249de8	a6a5bb8e4fcb30d6	exit 0, 1.4 s	holds
 2026-12-20T10:04:57Z	canvass-split	run	4249de8	d1186e8e9ec26f0d	exit 0, 1.4 s	holds
 2026-12-20T10:04:58Z	turnkey-privacy	run	4249de8	15fb7201da7d0b8c	exit 0, 2.1 s	holds
+2026-12-20T10:46:03Z	turnkey-privacy	run	9adf374	9c3ae2eab7434b9b	exit 0, 1.5 s	holds
+2026-12-20T10:46:05Z	turnkey-privacy	sync	9adf374	9c3ae2eab7434b9b	Gated Demo Mode behind DEV/test/VITE_ENABLE_DEMO; Turnkey redaction logic unchanged	holds
