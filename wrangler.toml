@@ -6,7 +6,7 @@ pages_build_output_dir = "dist"
 [[d1_databases]]
 binding = "DB"
 database_name = "buhos-db"
-database_id = "local-dev-placeholder"
+database_id = "3a183fd3-0b55-4c0e-9147-d4239386efec"
 migrations_dir = "migrations"
 
 [[r2_buckets]]
