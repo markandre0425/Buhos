@@ -83,6 +83,10 @@ uploadsRoutes.post('/:projectId', requireProjectAccess, async (c) => {
     );
   }
 
+  if (!c.env.PHOTOS) {
+    return c.json({ error: 'Photo storage (R2) is not enabled yet.' }, 503);
+  }
+
   const r2Key = `projects/${project.id}/${category}/${crypto.randomUUID()}.${detected.ext}`;
   await c.env.PHOTOS.put(r2Key, bytes, {
     httpMetadata: { contentType: detected.mime },
@@ -92,6 +96,9 @@ uploadsRoutes.post('/:projectId', requireProjectAccess, async (c) => {
 });
 
 uploadsRoutes.get('/:projectId/*', requireProjectAccess, async (c) => {
+  if (!c.env.PHOTOS) {
+    return c.json({ error: 'Photo storage (R2) is not enabled yet.' }, 503);
+  }
   const auth = c.get('auth');
   const project = c.get('project');
   const rawKey = c.req.path.split(`/uploads/${project.id}/`)[1];

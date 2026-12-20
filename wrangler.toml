@@ -9,6 +9,7 @@ database_name = "buhos-db"
 database_id = "3a183fd3-0b55-4c0e-9147-d4239386efec"
 migrations_dir = "migrations"
 
-[[r2_buckets]]
-binding = "PHOTOS"
-bucket_name = "buhos-photos"
+# Uncomment after enabling Cloudflare R2 and running `npx wrangler r2 bucket create buhos-photos`
+# [[r2_buckets]]
+# binding = "PHOTOS"
+# bucket_name = "buhos-photos"

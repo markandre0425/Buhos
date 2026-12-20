@@ -1,6 +1,6 @@
 export interface Env {
   DB: D1Database;
-  PHOTOS: R2Bucket;
+  PHOTOS?: R2Bucket;
   SESSION_SECRET?: string;
   ALLOW_REGISTRATION?: string;
   INVITE_CODE?: string;
