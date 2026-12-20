@@ -1,0 +1,31 @@
+
+ RUN  v3.2.7 /private/tmp/buhos-red
+
+ ❯ verify/properties.test.ts (5 tests | 1 failed) 17ms
+   × Buhos formal domain properties > payroll conservation, vale carryover, and ATM bill sum hold exhaustively 9ms
+     → expected -15312 to be greater than or equal to 0
+   ✓ Buhos formal domain properties > ATM denomination decomposition holds for boundary payouts 1ms
+   ✓ Buhos formal domain properties > billing DP recoupment cap, 10% retention, and non-negative net hold exhaustively 5ms
+   ✓ Buhos formal domain properties > accomplishment weight sum and change order markup are exact integers 0ms
+   ✓ Buhos formal domain properties > canvass split-order chooses lowest quotes and applies free-delivery thresholds accurately 1ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 1 ⎯⎯⎯⎯⎯⎯⎯
+
+FAIL  verify/properties.test.ts > Buhos formal domain properties > payroll conservation, vale carryover, and ATM bill sum hold exhaustively
+AssertionError: expected -15312 to be greater than or equal to 0
+ ❯ verify/properties.test.ts:46:36
+     44|           expect(line.netCentavos + line.valeDeductedCentavos).toBe(li…
+     45|           expect(line.valeCarryoverCentavos).toBe(line.totalValeDueCen…
+     46|           expect(line.netCentavos).toBeGreaterThanOrEqual(0);
+       |                                    ^
+     47|           expect(Number.isInteger(line.netCentavos)).toBe(true);
+     48| 
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯
+
+
+ Test Files  1 failed (1)
+      Tests  1 failed | 4 passed (5)
+   Start at  18:02:53
+   Duration  619ms (transform 91ms, setup 0ms, collect 108ms, tests 17ms, environment 0ms, prepare 135ms)
+
