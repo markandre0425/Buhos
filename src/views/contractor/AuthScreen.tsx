@@ -5,6 +5,9 @@ import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
 import { Input } from '@/components/ui/input';
 
+import { setDemoRole } from '@/demo/demoApi';
+import { Play } from 'lucide-react';
+
 interface AuthScreenProps {
   onSuccess: (user: { id: string; email: string; name: string }) => void;
 }
@@ -78,6 +81,26 @@ export function AuthScreen({ onSuccess }: AuthScreenProps) {
                   : 'Create Contractor / Owner Workspace'}
             </Button>
           </form>
+
+          <div className="mt-3">
+            <Button
+              type="button"
+              variant="outline"
+              className="w-full h-11 gap-2 border-amber-300 bg-amber-50/60 text-amber-950 hover:bg-amber-100/80"
+              onClick={() => {
+                setDemoRole('contractor');
+                onSuccess({
+                  id: 'demo-manager',
+                  email: 'engr.mark@buhos.ph',
+                  name: 'Engr. Mark (Demo)',
+                });
+              }}
+            >
+              <Play className="h-4 w-4 fill-amber-600 text-amber-600" />
+              Try Live Demo (3-Storey Baguio Build)
+            </Button>
+          </div>
+
           <div className="mt-4 text-center text-xs text-muted-foreground">
             {mode === 'login' ? (
               <>

@@ -9,10 +9,16 @@ export class ApiError extends Error {
   }
 }
 
+import { handleDemoApiFetch, isDemoMode } from '@/demo/demoApi';
+
 export async function apiFetch<T = any>(
   path: string,
   options: RequestInit = {}
 ): Promise<T> {
+  if (isDemoMode()) {
+    return handleDemoApiFetch<T>(path, options);
+  }
+
   const headers = new Headers(options.headers);
   if (
     options.body &&

@@ -1,12 +1,42 @@
-import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom';
+import { useEffect } from 'react';
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+} from 'react-router-dom';
 import { Toaster } from 'sonner';
 import { ContractorApp } from '@/views/contractor/ContractorApp';
 import { ForemanView } from '@/views/foreman/ForemanView';
 import { HomeownerView } from '@/views/homeowner/HomeownerView';
+import { DemoBanner } from '@/demo/DemoBanner';
+import { getDemoRoleFromUrl, setDemoRole } from '@/demo/demoApi';
+
+function DemoRouteSync() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const urlRole = getDemoRoleFromUrl();
+    if (!urlRole) return;
+    setDemoRole(urlRole);
+    if (urlRole === 'foreman' && !location.pathname.startsWith('/f/')) {
+      navigate('/f/demo-foreman?demo=foreman', { replace: true });
+    } else if (urlRole === 'homeowner' && !location.pathname.startsWith('/o/')) {
+      navigate('/o/demo-owner?demo=homeowner', { replace: true });
+    }
+  }, [location.pathname, location.search, navigate]);
+
+  return null;
+}
 
 export function App() {
   return (
     <BrowserRouter>
+      <DemoRouteSync />
+      <DemoBanner />
       <Routes>
         <Route path="/" element={<ContractorApp />} />
         <Route path="/f/:token" element={<ForemanView />} />

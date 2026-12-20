@@ -395,7 +395,11 @@ export function HomeownerView() {
                           className="rounded-xl border border-border overflow-hidden bg-muted/30"
                         >
                           <img
-                            src={`/api/uploads/${projectId}/${encodeURIComponent(p.r2_key)}`}
+                            src={
+                              p.r2_key?.startsWith('data:')
+                                ? p.r2_key
+                                : `/api/uploads/${projectId}/${encodeURIComponent(p.r2_key)}`
+                            }
                             alt={p.caption}
                             className="h-32 w-full object-cover"
                             loading="lazy"
