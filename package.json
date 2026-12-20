@@ -5,7 +5,8 @@
   "type": "module",
   "scripts": {
     "dev:web": "vite",
-    "dev": "wrangler pages dev --proxy 5173 -- npm run dev:web",
+    "dev:api": "mkdir -p dist && wrangler pages dev --port 8788 --show-interactive-dev-session=false",
+    "dev": "sh -c 'mkdir -p dist && trap \"kill 0\" INT TERM EXIT; wrangler pages dev --port 8788 --show-interactive-dev-session=false & vite'",
     "build": "tsc -b && vite build",
     "preview": "vite preview",
     "db:migrate:local": "wrangler d1 migrations apply buhos-db --local",
