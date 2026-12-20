@@ -20,8 +20,22 @@ dist/
 npm-debug.log*
 .DS_Store
 
-# 100x local run state
-.100x/
+# Local-only docs, notes & scripts
+*.md
+!README.md
+/docs/
+*.local.*
+scripts/seed-local.sql
 
-# Local docs (kept from your original list; delete this line if you want specs/guides in git)
-/docs
+# Agent & 100x local run state
+.100x/
+.agents/
+
+# Local-only tests & verification artifacts
+/tests/
+/verify/
+*.test.*
+*.spec.*
+coverage/
+playwright-report/
+test-results/
